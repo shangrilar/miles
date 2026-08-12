@@ -110,7 +110,7 @@ async def _readiness_is_answered(handle: BaseWorkerHandle) -> None:
 
 HandleCheck = Callable[[BaseWorkerHandle], Awaitable[None]]
 
-CHECKS: list[HandleCheck] = [
+SHARED_CHECKS: list[HandleCheck] = [
     _a_call_returns_the_declared_type,
     _positional_arguments_reach_the_worker,
     _an_async_method_answers_too,
@@ -119,9 +119,16 @@ CHECKS: list[HandleCheck] = [
     _a_refusal_stays_non_retryable,
     _an_unknown_method_is_refused_before_the_wire,
     _readiness_is_answered,
+]
+
+RPC_ONLY_CHECKS: list[HandleCheck] = [
     _a_remote_failure_reaches_the_caller,
     _a_wrong_argument_type_is_refused,
 ]
+
+CHECKS: list[HandleCheck] = [*SHARED_CHECKS, *RPC_ONLY_CHECKS]
+
+SHARED_CHECK_IDS = [check.__name__.lstrip("_") for check in SHARED_CHECKS]
 
 CHECK_IDS = [check.__name__.lstrip("_") for check in CHECKS]
 
