@@ -142,7 +142,7 @@ async def generate(args, sample: Sample, sampling_params) -> Sample:
    learns to *predict the search results*, which is both wrong and wildly unhelpful.
 2. **Tokenization alignment.** The model must see and the trainer must score the
    *exact same tokens*. Pre-tokenizing vs. re-tokenizing at training time can drift —
-   that's where the [chat template verifier](/user-guide/agentic-chat-template)
+   that's where the [chat template verifier](/user-guide/agentic-rollout)
    matters.
 
 ## Walkthrough — reward
